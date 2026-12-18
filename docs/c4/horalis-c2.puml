@@ -32,7 +32,6 @@ Rel(scheduler, postgres, "Seleciona agendamentos", "PostgreSQL/TCP")
 Rel(scheduler, redis, "Enfileira notificações", "Redis/TCP")
 Rel(worker, redis, "Consome notificacoes/default", "Redis/TCP")
 Rel(worker, postgres, "Atualiza lembrete enviado", "PostgreSQL/TCP")
-Rel(worker, s3, "Não acessa anexos de lembrete", "-")
 Rel(worker, messaging, "Entrega lembretes", "SMTP/HTTPS")
 
 @enduml
