@@ -1,0 +1,38 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+
+title Horalis — C2 Containers (estado atual)
+
+Person(reception, "Equipe da clínica", "Recepção, profissionais e administradores")
+Person(patient, "Paciente", "Aplicativo mobile")
+
+System_Boundary(horalis, "Horalis") {
+  Container(nginx, "Nginx", "Nginx 1.27", "Terminação HTTP e proxy FastCGI")
+  Container(app, "Aplicação Horalis", "PHP 8.2 / Laravel 10 / Blade", "Painel web e API REST /api/v1")
+  Container(worker, "Worker de notificações", "Laravel Queue worker", "Consome a fila notificacoes no Redis")
+  Container(scheduler, "Scheduler", "Laravel schedule:work", "Enfileira lembretes a cada dez minutos")
+  ContainerDb(postgres, "Banco Horalis", "PostgreSQL 16", "Dados de tenants, pacientes, agenda e tokens")
+  ContainerDb(redis, "Redis", "Redis 7", "Fila de jobs e sessões compartilhadas")
+  Container(s3, "Armazenamento de anexos", "S3 privado / S3Mock no desenvolvimento", "Objetos e URLs temporárias")
+}
+
+System_Ext(sentry, "Sentry", "Observabilidade")
+System_Ext(messaging, "Provedores de mensagens", "SMTP, Twilio e Meta Cloud API")
+
+Rel(reception, nginx, "Usa painel", "HTTPS/HTML")
+Rel(patient, nginx, "Usa API", "HTTPS/JSON")
+Rel(nginx, app, "Encaminha requisições", "HTTP/FastCGI")
+Rel(app, postgres, "Lê e grava dados", "PostgreSQL/TCP")
+Rel(app, redis, "Sessões e dispatch de jobs", "Redis/TCP")
+Rel(app, s3, "Armazena e gera URL temporária", "S3 API/HTTPS")
+Rel(app, sentry, "Envia exceções", "HTTPS")
+Rel(app, messaging, "Envia lembretes via canais", "SMTP/HTTPS")
+Rel(scheduler, postgres, "Seleciona agendamentos", "PostgreSQL/TCP")
+Rel(scheduler, redis, "Enfileira notificações", "Redis/TCP")
+Rel(worker, redis, "Consome notificacoes/default", "Redis/TCP")
+Rel(worker, postgres, "Atualiza lembrete enviado", "PostgreSQL/TCP")
+Rel(worker, s3, "Não acessa anexos de lembrete", "-")
+Rel(worker, messaging, "Entrega lembretes", "SMTP/HTTPS")
+
+@enduml

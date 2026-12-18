@@ -1,0 +1,23 @@
+@startuml horalis-c1
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+
+title Horalis — C1 Context (estado atual)
+
+Person(reception, "Equipe da clínica", "Recepção, profissionais e administradores usam o painel")
+Person(patient, "Paciente", "Usa o aplicativo para consultar horários e agendamentos")
+
+System(horalis, "Horalis", "SaaS Laravel de agenda, pacientes, agendamentos e lembretes")
+System_Ext(smtp, "Provedor de e-mail", "SMTP usado por canais/configuração local")
+System_Ext(twilio, "Twilio", "API externa de SMS")
+System_Ext(meta, "Meta WhatsApp Cloud API", "API externa de WhatsApp")
+System_Ext(sentry, "Sentry", "Monitoramento e agrupamento de erros")
+
+Rel(reception, horalis, "Opera o painel", "HTTPS/HTML")
+Rel(patient, horalis, "Autentica e consulta agenda", "HTTPS/JSON REST /api/v1")
+Rel(horalis, smtp, "Envia e-mail quando configurado", "SMTP")
+Rel(horalis, twilio, "Envia SMS", "HTTPS")
+Rel(horalis, meta, "Envia WhatsApp com consentimento", "HTTPS")
+Rel(horalis, sentry, "Publica erros e eventos", "HTTPS")
+
+@enduml
