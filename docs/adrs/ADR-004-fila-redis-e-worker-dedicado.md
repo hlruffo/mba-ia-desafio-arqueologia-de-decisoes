@@ -37,7 +37,7 @@ Usar Redis como backend de fila, um worker dedicado e o comando `lembretes:enfil
 ## Relações
 
 - Supersede [ADR-003](ADR-003-lembretes-sincronos-no-cron.md).
-- Relaciona-se com [ADR-012](ADR-012-retry-dos-jobs-de-lembrete.md).
+
 - Relaciona-se com [ADR-011](ADR-011-whatsapp-com-fallback-para-sms.md).
 
 ## Evidências

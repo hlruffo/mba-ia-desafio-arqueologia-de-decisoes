@@ -17,7 +17,7 @@ Este diretório reconstrói decisões a partir de código, histórico Git e rast
 | [009](ADR-009-criptografia-de-cpf-e-notas-clinicas.md) | 2022-05-03 | Accepted | Criptografia de CPF e notas clínicas |
 | [010](ADR-010-schema-unico-com-tenant-id-e-escopo-global.md) | 2022-05-20 | Accepted | Schema único com `tenant_id` e escopo global |
 | [011](ADR-011-whatsapp-com-fallback-para-sms.md) | 2023-09-12 | Accepted | WhatsApp principal com fallback SMS |
-| [012](ADR-012-retry-dos-jobs-de-lembrete.md) | 2024-03-12 | Accepted | Retry coordenado dos jobs |
+
 
 ## Relações
 
@@ -26,7 +26,7 @@ graph LR
   A1[ADR-001 Monólito] -->|relates to| A6[ADR-006 API/Sanctum]
   A2[ADR-002 Schemas] -->|superseded by| A10[ADR-010 tenant_id]
   A3[ADR-003 Cron síncrono] -->|superseded by| A4[ADR-004 Redis/worker]
-  A4 -->|relates to| A12[ADR-012 Retry]
+
   A4 -->|relates to| A11[ADR-011 WhatsApp]
   A5[ADR-005 Canais/SMS] -->|amended by| A11
   A6 -->|relates to| A10
@@ -48,6 +48,7 @@ A regra dos 3 Es considera uma decisão matéria de ADR quando é **estrutural**
 5. **Postgres 16 no Compose** — `c83bd4a` e `docker-compose.yml`. É atualização de imagem compatível; não há decisão ou alternativa arquitetural registrada.
 6. **Seed com datas relativas** — `d6c4aec` e os seeders. É uma correção de determinismo de desenvolvimento, não uma escolha estrutural do sistema.
 7. **Ajuste de horário para São Paulo** — `9b91cf8`, `app/Http/Controllers/Api/V1/HorarioController.php` e `contexto/slack/geral.md`. É correção de bug de conversão de horário, não uma decisão arquitetural nova; a decisão relevante de domínio já está refletida no código atual.
+8. **Retry, timeout e tentativas dos jobs de lembrete** — `83763e2`, `app/Jobs/EnviarLembreteAgendamento.php`, `config/queue.php` e `contexto/slack/arquitetura.md` (2024-03-12). É configuração operacional de execução e confiabilidade do worker, não uma decisão estrutural que cruze fronteiras arquiteturais; por isso não atende aos 3 Es como matéria de ADR. O detalhe permanece no código e no histórico, sem criar uma ADR artificial.
 
 ## Fontes e método
 

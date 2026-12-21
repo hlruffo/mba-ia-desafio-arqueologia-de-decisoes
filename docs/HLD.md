@@ -55,7 +55,7 @@ Redis fornece fila e sessões. A fila `notificacoes` é consumida pelo worker, e
 
 O `worker` executa `php artisan queue:work redis --queue=notificacoes,default --tries=3 --timeout=60`. O `scheduler` executa `php artisan schedule:work`; `app/Console/Kernel.php` agenda `lembretes:enfileirar` a cada dez minutos com `withoutOverlapping`.
 
-O job `app/Jobs/EnviarLembreteAgendamento.php` valida se o agendamento ainda está ativo e sem lembrete, envia pelo `CanalLembrete` e só então grava `lembrete_enviado_em`. Timeout, tentativas e backoff estão em [ADR-012](adrs/ADR-012-retry-dos-jobs-de-lembrete.md).
+O job `app/Jobs/EnviarLembreteAgendamento.php` valida se o agendamento ainda está ativo e sem lembrete, envia pelo `CanalLembrete` e só então grava `lembrete_enviado_em`. Timeout, tentativas e backoff estão em `app/Jobs/EnviarLembreteAgendamento.php` e `config/queue.php`; são configuração operacional, não uma ADR arquitetural.
 
 ### Canais externos
 
@@ -157,7 +157,7 @@ O postmortem de 2022 mostrou que o Sentry detectou rapidamente o estado misto e 
 ## Riscos atuais
 
 1. **Escopo escapável:** consultas sem o global scope podem cruzar tenants; mitigação documentada em [ADR-010](adrs/ADR-010-schema-unico-com-tenant-id-e-escopo-global.md).
-2. **Entrega externa ambígua:** um provedor pode aceitar a mensagem antes de responder timeout; retries podem causar duplicidade sem idempotência do provedor. A política atual limita tentativas e usa backoff, mas não prova deduplicação externa ([ADR-012](adrs/ADR-012-retry-dos-jobs-de-lembrete.md)).
+2. **Entrega externa ambígua:** um provedor pode aceitar a mensagem antes de responder timeout; retries podem causar duplicidade sem idempotência do provedor. A política operacional atual limita tentativas e usa backoff, mas não prova deduplicação externa.
 3. **Dependência de Redis:** fila e sessões compartilham componente; indisponibilidade afeta processamento e logins.
 4. **Dependência de AWS/S3:** credenciais, bucket e endpoint precisam permanecer coerentes entre instâncias.
 5. **Dados criptografados:** perda da chave impede leitura; rotação e recuperação não estão descritas nas fontes (**Needs Input**).

@@ -51,7 +51,7 @@ Revise os C4 C1, C2 e C3 como uma representação do sistema atual. O C2 deve co
 ## Navegação da entrega
 
 1. Comece por [`docs/adrs/README.md`](docs/adrs/README.md): linha do tempo, relações Mermaid e candidatos descartados.
-2. Leia as ADRs `ADR-001` a `ADR-012` diretamente em [`docs/adrs/`](docs/adrs/). Cada uma tem status, data, contexto, opções, decisão, consequências, relações e evidências.
+2. Leia as ADRs `ADR-001` a `ADR-011` diretamente em [`docs/adrs/`](docs/adrs/). Cada uma tem status, data, contexto, opções, decisão, consequências, relações e evidências.
 3. Leia [`docs/HLD.md`](docs/HLD.md) para o retrato técnico do `HEAD`, com links para as ADRs vigentes.
 4. Abra os diagramas [`docs/c4/horalis-c1.puml`](docs/c4/horalis-c1.puml), [`docs/c4/horalis-c2.puml`](docs/c4/horalis-c2.puml) e [`docs/c4/horalis-c3.puml`](docs/c4/horalis-c3.puml).
 
